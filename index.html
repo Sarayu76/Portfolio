@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARAYU.EXE // AAA Gaming-Themed Agentic AI Portfolio</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="Enter SARAYU.EXE, an award-winning, gaming-themed AI operating system and portfolio of Sarayu E, Agentic AI developer and Full-Stack engineer.">
+    <meta name="keywords" content="Sarayu E, AI Developer, Agentic AI, Portfolio, Cyberpunk UI, Game Portfolio, Software Engineer">
+    <meta name="author" content="Sarayu E">
+    
+    <!-- Google Fonts for Futuristic Gaming Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;900&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for HUD & OS Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Core Design System stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="no-scroll">
+
+    <!-- Custom Laser Crosshair Cursor -->
+    <div id="custom-cursor" class="hud-cursor">
+        <div class="cursor-crosshair"></div>
+        <div class="cursor-dot"></div>
+    </div>
+
+    <!-- WebGL / Canvas Cinematic Background Context (Three.js will mount here) -->
+    <canvas id="ambient-canvas"></canvas>
+    <div id="noise-overlay"></div>
+
+    <!-- Sound & Recruiter Controls HUD Widget -->
+    <div class="audio-control-hud" style="display: flex; gap: 10px;">
+        <button id="recruiter-toggle-btn" class="hud-btn-rect" title="Toggle Recruiter Mode" style="border-color: var(--neon-pink);">
+            <span class="btn-text">RECRUITER MODE: OFF</span>
+            <i class="fa-solid fa-briefcase"></i>
+        </button>
+        <button id="mute-toggle-btn" class="hud-btn-rect" title="Toggle System Audio">
+            <span class="btn-glitch-text">AUDIO: ON</span>
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- 🎬 SYSTEM BOOT SEQUENCE OVERLAY (HOLLYWOOD QUALITY)   -->
+    <!-- ==================================================== -->
+    <div id="boot-screen" class="screen-overlay active">
+        <div class="boot-container">
+            <!-- Glitchy Diagnostic Console Logs -->
+            <div class="boot-console" id="boot-console-logs"></div>
+            
+            <!-- Laser Bio-Scanner Widget -->
+            <div class="boot-scanner-wrapper">
+                <div class="hud-radial-scanner">
+                    <div class="scanner-sweep"></div>
+                    <div class="scanner-grid"></div>
+                    <div class="scanner-status-text">SCANNING CORE LOGISTICS</div>
+                </div>
+                <div class="scanner-progress-container">
+                    <div class="scanner-bar" id="boot-progress-fill"></div>
+                </div>
+                <div class="scanner-percent" id="boot-progress-text">00%</div>
+            </div>
+            
+            <!-- Welcome Core Access Granted Prompt -->
+            <div class="boot-access-granted hidden" id="boot-grant-panel">
+                <div class="hud-cyber-bracket bracket-left"></div>
+                <h1 class="logo-glitch" data-text="SARAYU.EXE">SARAYU.EXE</h1>
+                <p class="boot-subtitle text-neon-cyan">AGENTIC AI INTELLIGENCE NODE DECRYPTED</p>
+                <div class="hud-cyber-bracket bracket-right"></div>
+                <button id="initialize-core-btn" class="boot-cta-btn">
+                    <span class="btn-glow-border"></span>
+                    <span class="btn-text">▶ DEPLOY SYSTEM MATRIX</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- 🍿 CINEMATIC SCROLLING CAMPAIGN LANDING PAGE         -->
+    <!-- ==================================================== -->
+    <div id="cinematic-scrolling-container" class="hidden">
+        
+        <!-- Section 1: Hero Arena -->
+        <section class="cinematic-stage" id="stage-hero">
+            <div class="stage-overlay-glow"></div>
+            <div class="hud-frame-corners">
+                <div class="corner top-left"></div>
+                <div class="corner top-right"></div>
+                <div class="corner bottom-left"></div>
+                <div class="corner bottom-right"></div>
+            </div>
+            
+            <div class="hero-text-align">
+                <div class="hero-profile-container" style="margin-bottom: 25px; position: relative;">
+                    <div class="avatar-wireframe-container" style="width: 130px; height: 130px; margin: 0 auto; position: relative; display: flex; justify-content: center; align-items: center;">
+                        <div class="avatar-rotator rot-1" style="width: 145px; height: 145px; border-radius: 50%; border: 1.5px dashed var(--neon-blue); position: absolute; animation: rotate-clockwise 15s linear infinite; pointer-events: none;"></div>
+                        <div class="avatar-rotator rot-2" style="width: 155px; height: 155px; border-radius: 50%; border: 1.5px dotted var(--neon-purple); position: absolute; animation: rotate-counter-clockwise 10s linear infinite; pointer-events: none;"></div>
+                        <img src="images/profile.jpg" alt="Sarayu E" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--neon-blue); box-shadow: 0 0 25px rgba(0, 240, 255, 0.45); transition: transform 0.4s ease; cursor: pointer;" class="hero-avatar-image">
+                    </div>
+                </div>
+                <h3 class="hero-tagline pulsing text-neon-cyan">TACTICAL CAMPAIGN PROTOCOL // INITIALIZED</h3>
+                <h1 class="hero-name-hologram" data-text="SARAYU E">SARAYU E</h1>
+                <h2 class="hero-subtitles">
+                    <span class="rotating-role">AGENTIC AI ENGINEER</span> // 
+                    <span class="rotating-role">FULL STACK DEVELOPER</span>
+                </h2>
+                <p class="hero-brief font-mono">
+                    Constructing autonomous self-correcting software agents, responsive grid networks, and backend schemas that resolve real-world complexities.
+                </p>
+                <div class="hero-actions-row">
+                    <button class="boot-cta-btn trigger-os-boot" id="btn-enter-os">
+                        <span class="btn-glow-border"></span>
+                        <span class="btn-text"><i class="fa-solid fa-terminal"></i> INITIALIZE INTERACTIVE OS</span>
+                    </button>
+                    <button class="hud-btn-rect scroll-to-dossier" style="height:44px; padding:0 24px; font-size:12px;">
+                        <span>📂 READ MISSION INTEL</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="scroll-prompt font-mono text-neon-cyan">
+                <span>SCROLL TO DESCEND</span>
+                <div class="mouse-scroll-icon"></div>
+            </div>
+        </section>
+
+        <!-- Section 2: Player Profile Dossier -->
+        <section class="cinematic-stage" id="stage-dossier">
+            <div class="stage-overlay-glow"></div>
+            <div class="stage-content-wrapper">
+                <div class="hologram-panel-frame glass-panel">
+                    <div class="panel-header-badge">DOSSIER // PROFILE FILE.LOG</div>
+                    <div class="dossier-grid">
+                        <div class="dossier-stats-col">
+                            <div class="avatar-wireframe-container">
+                                <div class="avatar-rotator rot-1"></div>
+                                <div class="avatar-rotator rot-2"></div>
+                                <img src="images/profile.jpg" alt="Sarayu E" class="avatar-mesh" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--neon-blue); box-shadow: 0 0 25px rgba(0, 240, 255, 0.4); transition: transform 0.4s ease; cursor: pointer;">
+                            </div>
+                            <div class="dossier-player-capsule">
+                                <div class="dossier-stat-line"><span>CLASS</span><span class="text-neon-cyan">AI DEVELOPER</span></div>
+                                <div class="dossier-stat-line"><span>LEVEL</span><span class="text-neon-purple">04 (SENIOR STUDENT)</span></div>
+                                <div class="dossier-stat-line"><span>GUILD</span><span>VSB ENG. COLLEGE</span></div>
+                            </div>
+                        </div>
+                        <div class="dossier-intel-col">
+                            <h2 class="text-neon-pink text-glow">ABOUT ME</h2>
+                            <p class="font-mono dossier-paragraph">
+                                Motivated Computer Science and Business Systems undergraduate with strong programming and problem-solving skills. Experienced in Java, responsive web development, and Agentic AI applications. Passionate about building intelligent software that solves real-world problems.
+                            </p>
+                            <div class="stats-counter-grid">
+                                <div class="stat-counter-box">
+                                    <div class="counter-number" id="stats-counter-allowance">98%</div>
+                                    <div class="counter-label">AGENT INTEGRITY</div>
+                                </div>
+                                <div class="stat-counter-box">
+                                    <div class="counter-number" id="stats-counter-power">9,999+</div>
+                                    <div class="counter-label">POWER COEFFICIENT</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Skill Constellation Showcase -->
+        <section class="cinematic-stage" id="stage-skills">
+            <div class="stage-overlay-glow"></div>
+            <div class="stage-content-wrapper">
+                <h2 class="stage-title-header text-neon-cyan">SPECIALIZATION VECTOR MATRIX</h2>
+                <p class="stage-subtitle font-mono">Constellation diagram of active skill points unlocked. Open Skills.sys inside OS Mode for complete path navigation.</p>
+                
+                <div class="cinematic-skills-grid">
+                    <div class="cyber-skill-card glass-panel" data-tab="ai">
+                        <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                        <h3>AGENTIC AI CORE</h3>
+                        <p>ChatGPT API, Gemini models, Claude prompts, Tool-use agents.</p>
+                        <div class="card-glow-bar"></div>
+                    </div>
+                    <div class="cyber-skill-card glass-panel" data-tab="languages">
+                        <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                        <h3>PROGRAMMING MAGIC</h3>
+                        <p>Java Object-Oriented design, Python system APIs, C logic, Algorithms.</p>
+                        <div class="card-glow-bar"></div>
+                    </div>
+                    <div class="cyber-skill-card glass-panel" data-tab="web">
+                        <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                        <h3>BACKEND & FRONTEND</h3>
+                        <p>HTML5/CSS3/JS UI overlays, Flask routing, Node.js routers, MySQL, MongoDB.</p>
+                        <div class="card-glow-bar"></div>
+                    </div>
+                </div>
+                
+                <button class="boot-cta-btn trigger-os-boot" style="margin-top:40px;">
+                    <span class="btn-glow-border"></span>
+                    <span class="btn-text">🔬 INTERACT WITH SKILL TREE</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 4: Missions Map campaign -->
+        <section class="cinematic-stage" id="stage-campaign">
+            <div class="stage-overlay-glow"></div>
+            <div class="stage-content-wrapper">
+                <h2 class="stage-title-header text-neon-pink">TACTICAL MISSION LOG MAP</h2>
+                <div class="campaign-timeline-horizontal">
+                    
+                    <div class="campaign-node-card glass-panel trigger-os-mission" data-mission="1">
+                        <div class="project-mockup-wrapper" style="width: 100%; height: 110px; border-radius: 4px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--hud-border); background: #000;">
+                            <img src="images/resume-screening.png" alt="Resume Screening Agent" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" class="campaign-mockup-img">
+                        </div>
+                        <div class="node-level">MISSION 01</div>
+                        <h4>Resume Screening Agent</h4>
+                        <p>Autonomous NLP parsing and vector matching dashboard.</p>
+                    </div>
+
+                    <div class="campaign-node-card glass-panel trigger-os-mission" data-mission="2">
+                        <div class="project-mockup-wrapper" style="width: 100%; height: 110px; border-radius: 4px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--hud-border); background: #000;">
+                            <img src="images/weekend-ai.png" alt="Weekend Allowance AI" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" class="campaign-mockup-img">
+                        </div>
+                        <div class="node-level">MISSION 02</div>
+                        <h4>Weekend Allowance AI</h4>
+                        <p>Co-operative multi-agent scheduling and treasury system.</p>
+                    </div>
+
+                    <div class="campaign-node-card glass-panel trigger-os-mission" data-mission="3">
+                        <div class="project-mockup-wrapper" style="width: 100%; height: 110px; border-radius: 4px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--hud-border); background: #000;">
+                            <img src="images/audio-sync.png" alt="AV Sync Engine" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" class="campaign-mockup-img">
+                        </div>
+                        <div class="node-level">MISSION 03</div>
+                        <h4>AV Sync Engine</h4>
+                        <p>Audio phoneme alignment model and lip-sync calibration.</p>
+                    </div>
+
+                    <div class="campaign-node-card glass-panel trigger-os-mission" data-mission="4">
+                        <div class="project-mockup-wrapper" style="width: 100%; height: 110px; border-radius: 4px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--hud-border); background: #000;">
+                            <img src="images/blockcred.png" alt="Blockchain Credentials" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" class="campaign-mockup-img">
+                        </div>
+                        <div class="node-level">MISSION 04</div>
+                        <h4>Blockchain Credentials</h4>
+                        <p>Ethereum Solidity smart contract credential logs verification.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- 🖥 FUTURISTIC OS DESKTOP CONTAINER                  -->
+    <!-- ==================================================== -->
+    <div id="desktop-shell" class="hidden">
+        <!-- Top Status HUD Bar -->
+        <header class="desktop-header">
+            <div class="header-left">
+                <button class="hud-btn-rect" id="btn-back-to-campaign" title="Return to Cinematic scroller">
+                    <i class="fa-solid fa-arrow-left"></i> RETURN TO SITE
+                </button>
+                <div class="ping-indicator">
+                    <span class="ping-light pulsing"></span>
+                    <span class="ping-val">SYS: ACTIVE // 12ms</span>
+                </div>
+            </div>
+            
+            <!-- Level Display -->
+            <div class="header-center">
+                <div class="player-stat-capsule">
+                    <span class="capsule-label">PLAYER</span>
+                    <span class="capsule-val">SARAYU E</span>
+                </div>
+                <div class="player-stat-capsule">
+                    <span class="capsule-label">CLASS</span>
+                    <span class="capsule-val">AI DEVELOPER</span>
+                </div>
+                <div class="player-stat-capsule">
+                    <span class="capsule-label">LVL</span>
+                    <span class="capsule-val xp-gained-trigger" id="hud-level-val">04</span>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div id="live-system-clock" class="hud-clock">00:00:00</div>
+            </div>
+        </header>
+
+        <!-- Main Desktop Workspace -->
+        <main class="desktop-workspace">
+            <!-- Icon Grid Launcher -->
+            <div class="desktop-shortcuts">
+                <div class="shortcut-icon" data-open="win-profile">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-user-shield icon-glow"></i>
+                        <div class="icon-hologram"></div>
+                    </div>
+                    <span class="shortcut-label">PROFILE.exe</span>
+                </div>
+                
+                <div class="shortcut-icon" data-open="win-skills">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-network-wired icon-glow"></i>
+                        <div class="icon-hologram"></div>
+                    </div>
+                    <span class="shortcut-label">SKILLS.sys</span>
+                </div>
+                
+                <div class="shortcut-icon" data-open="win-missions">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-crosshairs icon-glow"></i>
+                        <div class="icon-hologram"></div>
+                    </div>
+                    <span class="shortcut-label">MISSIONS.log</span>
+                </div>
+
+                <div class="shortcut-icon" data-open="win-achievements">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-trophy icon-glow"></i>
+                        <div class="icon-hologram"></div>
+                    </div>
+                    <span class="shortcut-label">ACHIEVEMENTS.db</span>
+                </div>
+
+                <div class="shortcut-icon" data-open="win-terminal">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-terminal icon-glow"></i>
+                        <div class="icon-hologram"></div>
+                    </div>
+                    <span class="shortcut-label">TERMINAL.sh</span>
+                </div>
+
+                <div class="shortcut-icon" data-open="win-contact">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-satellite-dish icon-glow"></i>
+                        <div class="icon-hologram"></div>
+                    </div>
+                    <span class="shortcut-label">COMMS_HQ.net</span>
+                </div>
+
+                <div class="shortcut-icon" data-open="win-resume">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-file-pdf icon-glow" style="color:var(--neon-cyan);"></i>
+                        <div class="icon-hologram"></div>
+                    </div>
+                    <span class="shortcut-label">RESUME.pdf</span>
+                </div>
+            </div>
+
+            <!-- Floating Draggable Windows Context Container -->
+            <div class="windows-layer-container">
+                
+                <!-- ==================================================== -->
+                <!-- 🧬 APP 1: PLAYER PROFILE (PROFILE.EXE)               -->
+                <!-- ==================================================== -->
+                <div id="win-profile" class="window minimised" style="width: 520px; height: 480px; top: 10%; left: 15%;">
+                    <div class="window-titlebar">
+                        <span class="title-text"><i class="fa-solid fa-user-shield"></i> PROFILE.exe</span>
+                        <div class="window-controls">
+                            <button class="win-btn win-btn-minimize" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+                            <button class="win-btn win-btn-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="window-content glass-scroller">
+                        <div class="profile-layout">
+                            <div class="profile-header">
+                                <div class="profile-avatar-frame">
+                                    <div class="avatar-rotating-hud-1"></div>
+                                    <div class="avatar-rotating-hud-2"></div>
+                                    <div class="avatar-glitch-img" style="width: 80px; height: 80px; border-radius: 50%; overflow: hidden; display: flex; justify-content: center; align-items: center; border: 1.5px solid var(--neon-blue); box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);">
+                                        <img src="images/profile.jpg" alt="Sarayu E" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; cursor: pointer;">
+                                    </div>
+                                </div>
+                                <div class="profile-core-stats">
+                                    <div class="profile-name">SARAYU E</div>
+                                    <div class="profile-title">B.Tech Computer Science & Business Systems</div>
+                                    <div class="profile-sub">VSB Engineering College</div>
+                                </div>
+                            </div>
+
+                            <div class="profile-stat-meters">
+                                <div class="meter-group">
+                                    <div class="meter-header">
+                                        <span>POWER LEVEL</span>
+                                        <span id="power-level-val" class="text-neon-cyan font-mono">0000</span>
+                                    </div>
+                                    <div class="meter-bar-track">
+                                        <div class="meter-bar-fill fill-cyan" style="width: 98%"></div>
+                                    </div>
+                                </div>
+                                <div class="meter-group">
+                                    <div class="meter-header">
+                                        <span>EXP LEVEL UP</span>
+                                        <span class="text-neon-purple font-mono">85% // 15,200 XP</span>
+                                    </div>
+                                    <div class="meter-bar-track">
+                                        <div class="meter-bar-fill fill-purple" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile-character-sheet">
+                                <div class="sheet-item">
+                                    <span class="sheet-label">ABOUT ME:</span>
+                                    <p class="sheet-val-paragraph">
+                                        Motivated Computer Science and Business Systems undergraduate with strong programming and problem-solving skills. Experienced in Java, responsive web development, and Agentic AI applications. Passionate about building intelligent software that solves real-world problems.
+                                    </p>
+                                </div>
+                                <div class="sheet-item">
+                                    <span class="sheet-label">EXPERIENCE:</span>
+                                    <span class="sheet-val text-neon-pink">Web Development Intern // Ellas Solutions Pvt. Ltd.</span>
+                                </div>
+                                <div class="sheet-item">
+                                    <span class="sheet-label">EDUCATION:</span>
+                                    <span class="sheet-val">B.Tech Computer Science and Business Systems // VSB Engineering College</span>
+                                </div>
+                                <div class="sheet-item" style="margin-top: 15px; border-top: 1px dashed var(--hud-border); padding-top: 12px;">
+                                    <button class="hud-btn-rect text-neon-cyan" data-open="win-resume" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 11px;">
+                                        <i class="fa-solid fa-file-pdf"></i> EXECUTE SYS_RESUME_READER.EXE
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================== -->
+                <!-- 🌳 APP 2: INTERACTIVE RPG SKILL TREE (SKILLS.SYS)     -->
+                <!-- ==================================================== -->
+                <div id="win-skills" class="window minimised" style="width: 680px; height: 500px; top: 12%; left: 35%;">
+                    <div class="window-titlebar">
+                        <span class="title-text"><i class="fa-solid fa-network-wired"></i> SKILLS.sys</span>
+                        <div class="window-controls">
+                            <button class="win-btn win-btn-minimize" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+                            <button class="win-btn win-btn-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="window-content overflow-hidden">
+                        <div class="skills-manager-container">
+                            <div class="skills-sidebar">
+                                <div class="skill-category-tabs">
+                                    <button class="tab-btn active" data-cat="all">ALL NODES</button>
+                                    <button class="tab-btn" data-cat="ai">AI / AGENTIC</button>
+                                    <button class="tab-btn" data-cat="languages">LANGUAGES</button>
+                                    <button class="tab-btn" data-cat="web">WEB / DB</button>
+                                </div>
+                                <div class="skill-tooltip-details" id="skill-detail-panel">
+                                    <h3 class="tooltip-title">SELECT A SKILL NODE</h3>
+                                    <p class="tooltip-desc">Hover or click nodes on the RPG skill tree to extract specialization data and power rankings.</p>
+                                    <div class="tooltip-stats hidden">
+                                        <div class="stat-line"><span>RANK:</span> <span id="skill-rank-stat" class="text-neon-cyan">MASTER</span></div>
+                                        <div class="stat-line"><span>EXP:</span> <span id="skill-exp-stat">12,400 XP</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skills-interactive-pane">
+                                <div class="skill-tree-viewport">
+                                    <svg id="skill-tree-svg" class="skill-svg-canvas"></svg>
+                                    <div id="skill-nodes-container" class="skill-nodes-overlay"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================== -->
+                <!-- 🗺 APP 3: MISSION LEVELS MAP (MISSIONS.LOG)          -->
+                <!-- ==================================================== -->
+                <div id="win-missions" class="window minimised" style="width: 720px; height: 520px; top: 15%; left: 20%;">
+                    <div class="window-titlebar">
+                        <span class="title-text"><i class="fa-solid fa-crosshairs"></i> MISSIONS.log</span>
+                        <div class="window-controls">
+                            <button class="win-btn win-btn-minimize" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+                            <button class="win-btn win-btn-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="window-content glass-scroller">
+                        <div class="missions-page-layout">
+                            <!-- Left Mission Map View -->
+                            <div class="missions-map-pane">
+                                <h3 class="mission-hud-title">TACTICAL MISSION LOG</h3>
+                                <div class="mission-timeline">
+                                    <div class="mission-node-item active" data-mission="1">
+                                        <div class="node-bullet">01</div>
+                                        <div class="node-meta">
+                                            <span class="node-status text-neon-cyan">ACTIVE</span>
+                                            <span class="node-name">Resume Screening Agent</span>
+                                        </div>
+                                    </div>
+                                    <div class="mission-node-item" data-mission="2">
+                                        <div class="node-bullet">02</div>
+                                        <div class="node-meta">
+                                            <span class="node-status text-neon-purple">COMPLETED</span>
+                                            <span class="node-name">Weekend Allowance AI</span>
+                                        </div>
+                                    </div>
+                                    <div class="mission-node-item" data-mission="3">
+                                        <div class="node-bullet">03</div>
+                                        <div class="node-meta">
+                                            <span class="node-status text-neon-purple">COMPLETED</span>
+                                            <span class="node-name">AV Sync Engine</span>
+                                        </div>
+                                    </div>
+                                    <div class="mission-node-item" data-mission="4">
+                                        <div class="node-bullet">04</div>
+                                        <div class="node-meta">
+                                            <span class="node-status text-neon-purple">COMPLETED</span>
+                                            <span class="node-name">Blockchain Credentials</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Detailed Panel -->
+                            <div class="missions-detail-pane" id="mission-info-display">
+                                <!-- Dynamically Rendered by js/app.js -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================== -->
+                <!-- 🏆 APP 4: ACHIEVEMENT ROOM (ACHIEVEMENTS.DB)         -->
+                <!-- ==================================================== -->
+                <div id="win-achievements" class="window minimised" style="width: 580px; height: 460px; top: 18%; left: 25%;">
+                    <div class="window-titlebar">
+                        <span class="title-text"><i class="fa-solid fa-trophy"></i> ACHIEVEMENTS.db</span>
+                        <div class="window-controls">
+                            <button class="win-btn win-btn-minimize" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+                            <button class="win-btn win-btn-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="window-content glass-scroller">
+                        <div class="achievements-dashboard">
+                            <h3 class="section-sub-title text-neon-pink">TACTICAL ACCOMPLISHMENTS UNLOCKED</h3>
+                            <div class="achievements-grid">
+                                
+                                <div class="achievement-card locked" data-id="infosys">
+                                    <div class="badge-icon-box" style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--hud-border); padding: 0; display: flex; justify-content: center; align-items: center;">
+                                        <img src="images/certificate1.png" alt="Infosys Badge" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4) grayscale(0.5); transition: all 0.3s ease;">
+                                    </div>
+                                    <div class="achievement-details">
+                                        <h4 class="badge-title">Infosys Springboard</h4>
+                                        <p class="badge-subtitle">Java Full Stack Developer</p>
+                                        <span class="badge-unlock-btn"><i class="fa-solid fa-lock"></i> DECRYPT BADGE</span>
+                                    </div>
+                                </div>
+
+                                <div class="achievement-card locked" data-id="deloitte">
+                                    <div class="badge-icon-box" style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--hud-border); padding: 0; display: flex; justify-content: center; align-items: center;">
+                                        <img src="images/certificate2.png" alt="Deloitte Badge" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4) grayscale(0.5); transition: all 0.3s ease;">
+                                    </div>
+                                    <div class="achievement-details">
+                                        <h4 class="badge-title">Deloitte Simulation</h4>
+                                        <p class="badge-subtitle">Solutions Architecture Simulation</p>
+                                        <span class="badge-unlock-btn"><i class="fa-solid fa-lock"></i> DECRYPT BADGE</span>
+                                    </div>
+                                </div>
+
+                                <div class="achievement-card locked" data-id="planetspark">
+                                    <div class="badge-icon-box" style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--hud-border); padding: 0; display: flex; justify-content: center; align-items: center;">
+                                        <img src="images/certificate3.png" alt="PlanetSpark Badge" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4) grayscale(0.5); transition: all 0.3s ease;">
+                                    </div>
+                                    <div class="achievement-details">
+                                        <h4 class="badge-title">PlanetSpark Certificate</h4>
+                                        <p class="badge-subtitle">Public Speaking & Communication</p>
+                                        <span class="badge-unlock-btn"><i class="fa-solid fa-lock"></i> DECRYPT BADGE</span>
+                                    </div>
+                                </div>
+
+                                <div class="achievement-card locked" data-id="hacker">
+                                    <div class="badge-icon-box" style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--hud-border); padding: 0; display: flex; justify-content: center; align-items: center; background:rgba(0,240,255,0.05);">
+                                        <i class="fa-solid fa-user-secret" style="font-size:20px; color:var(--neon-green); text-shadow: 0 0 8px var(--neon-green);"></i>
+                                    </div>
+                                    <div class="achievement-details">
+                                        <h4 class="badge-title">Breach Protocol</h4>
+                                        <p class="badge-subtitle">Matrix security grid bypassed</p>
+                                        <span class="badge-unlock-btn"><i class="fa-solid fa-lock"></i> SYSTEM LOCKED (Type 'hack' in terminal)</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                            
+                            <!-- Decrypted Achievement Showcase Box -->
+                            <div class="decryption-overlay-modal hidden" id="achievement-showcase-panel">
+                                <div class="showcase-glow-circle"></div>
+                                <div class="showcase-content">
+                                    <i class="fa-solid fa-trophy trophy-bounce"></i>
+                                    <h2 id="decrypted-title">ACHIEVEMENT DECRYPTED</h2>
+                                    <p id="decrypted-sub">Systems fully validated.</p>
+                                    <div class="certificate-badge-card" id="decrypted-image-holder">
+                                        <!-- Interactive certification badge -->
+                                    </div>
+                                    <button class="hud-btn-rect" id="close-showcase-btn">CONFIRM REWARD</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================== -->
+                <!-- 🖥 APP 5: SYSTEM TERMINAL (TERMINAL.SH)              -->
+                <!-- ==================================================== -->
+                <div id="win-terminal" class="window minimised" style="width: 600px; height: 420px; top: 22%; left: 30%;">
+                    <div class="window-titlebar">
+                        <span class="title-text"><i class="fa-solid fa-terminal"></i> TERMINAL.sh</span>
+                        <div class="window-controls">
+                            <button class="win-btn win-btn-minimize" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+                            <button class="win-btn win-btn-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="window-content terminal-bg">
+                        <div class="terminal-body" id="terminal-screen">
+                            <div class="terminal-line text-neon-cyan">SARAYU.EXE SYSTEM BASH (v1.0)</div>
+                            <div class="terminal-line">Type 'help' for available diagnostic commands. Press Tab to Autocomplete.</div>
+                            <br>
+                            <div id="terminal-history"></div>
+                            <div class="terminal-input-line">
+                                <span class="prompt-text">guest@sarayu_exe:~$</span>
+                                <input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================== -->
+                <!-- 🛰 APP 6: COMMS HQ CONTACT GRID (COMMHQ.NET)          -->
+                <!-- ==================================================== -->
+                <div id="win-contact" class="window minimised" style="width: 580px; height: 480px; top: 8%; left: 40%;">
+                    <div class="window-titlebar">
+                        <span class="title-text"><i class="fa-solid fa-satellite-dish"></i> COMMS_HQ.net</span>
+                        <div class="window-controls">
+                            <button class="win-btn win-btn-minimize" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+                            <button class="win-btn win-btn-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="window-content glass-scroller">
+                        <div class="contact-hq-layout">
+                            <div class="contact-left-radar">
+                                <div class="comms-radar-widget">
+                                    <div class="radar-scanline"></div>
+                                    <div class="radar-circle circle-1"></div>
+                                    <div class="radar-circle circle-2"></div>
+                                    <div class="radar-circle circle-3"></div>
+                                    <div class="radar-target pulsing" style="top: 30%; left: 60%"></div>
+                                    <div class="radar-signal-info font-mono">COMMS HQ LINK: SECURE</div>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-form-pane">
+                                <h3 class="contact-hud-subtitle">TRANSMIT BRIEFING TO SARAYU E</h3>
+                                <form id="hud-comms-form" class="comms-form">
+                                    <div class="form-row">
+                                        <label for="contact-name">COMMANDER NAME</label>
+                                        <input type="text" id="contact-name" placeholder="John Doe" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <label for="contact-email">RETURN SECURE LINK (EMAIL)</label>
+                                        <input type="email" id="contact-email" placeholder="john@hq.mil" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <label for="contact-msg">MISSION INTEL BRIEFING</label>
+                                        <textarea id="contact-msg" rows="4" placeholder="Briefing content..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="boot-cta-btn" style="padding: 10px 20px; font-size: 14px;">
+                                        <span class="btn-glow-border"></span>
+                                        <span class="btn-text">TRANSMIT BRIEFING</span>
+                                    </button>
+                                </form>
+                                <div id="form-comms-response" class="form-status-msg hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================== -->
+                <!-- 📄 APP 7: RESUME READER (RESUME.EXE)                 -->
+                <!-- ==================================================== -->
+                <div id="win-resume" class="window minimised" style="width: 720px; height: 580px; top: 8%; left: 25%;">
+                    <div class="window-titlebar">
+                        <span class="title-text"><i class="fa-solid fa-file-pdf"></i> SYS_RESUME_READER.EXE</span>
+                        <div class="window-controls">
+                            <button class="win-btn win-btn-minimize" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+                            <button class="win-btn win-btn-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="window-content overflow-hidden" style="display: flex; flex-direction: column; background: #070913;">
+                        <!-- Futuristic toolbar controls -->
+                        <div class="resume-toolbar" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 15px; background: rgba(0, 240, 255, 0.05); border-bottom: 1.5px solid var(--hud-border);">
+                            <div class="toolbar-left" style="display: flex; gap: 8px;">
+                                <button id="resume-btn-zoom-out" class="hud-btn-rect" style="padding: 2px 8px; font-size: 11px;" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                                <span id="resume-zoom-val" class="font-mono text-neon-cyan" style="font-size: 11px; align-self: center; margin: 0 5px;">100%</span>
+                                <button id="resume-btn-zoom-in" class="hud-btn-rect" style="padding: 2px 8px; font-size: 11px;" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                            </div>
+                            <div class="toolbar-right" style="display: flex; gap: 8px; align-items: center;">
+                                <button id="resume-btn-fullscreen" class="hud-btn-rect" style="padding: 2px 8px; font-size: 11px;" title="Toggle Fullscreen"><i class="fa-solid fa-expand"></i></button>
+                                <button id="resume-btn-print" class="hud-btn-rect" style="padding: 2px 8px; font-size: 11px;" title="Print PDF"><i class="fa-solid fa-print"></i></button>
+                                <a href="assets/pdf/resume.pdf" download="Sarayu_E_Resume.pdf" class="hud-btn-rect text-neon-green" style="padding: 2px 8px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;" title="Download PDF"><i class="fa-solid fa-download"></i> DL</a>
+                            </div>
+                        </div>
+                        <!-- Embedded PDF View Frame -->
+                        <div class="resume-pdf-viewport" style="flex: 1; position: relative; overflow: auto; padding: 15px; display: flex; justify-content: center; align-items: flex-start; background: #020205;">
+                            <!-- Zoom scales container using transform -->
+                            <div id="resume-pdf-container" style="width: 100%; height: 100%; transition: transform 0.2s ease; transform-origin: top center;">
+                                <object id="resume-pdf-object" data="assets/pdf/resume.pdf" type="application/pdf" width="100%" height="100%">
+                                    <div class="pdf-fallback-box" style="text-align: center; padding: 40px 20px; border: 1.5px dashed var(--neon-pink); border-radius: 4px; background: rgba(255, 0, 85, 0.03);">
+                                        <p class="font-mono" style="font-size:12px; color:var(--neon-pink); margin-bottom: 15px;">PDF PLUGIN INCOMPATIBLE WITH THIS RUNTIME ENVIRONMENT.</p>
+                                        <a href="assets/pdf/resume.pdf" target="_blank" class="hud-btn-rect text-neon-cyan" style="text-decoration: none;">OPEN IN EXTERNAL TAB</a>
+                                    </div>
+                                </object>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Dynamic Floating JARVIS AI Assistant Panel -->
+        <aside id="ai-assistant-widget" class="jarvis-collapsed">
+            <!-- Floating Sphere Orb (always visible) -->
+            <div id="jarvis-orb" class="jarvis-core-orb">
+                <div class="orb-layer core-solid"></div>
+                <div class="orb-layer ring-1"></div>
+                <div class="orb-layer ring-2"></div>
+                <div class="orb-layer ring-3"></div>
+                <div class="orb-status-text font-mono">AI: ONLINE</div>
+            </div>
+
+            <!-- Dialogue Panel -->
+            <div class="jarvis-speech-panel">
+                <div class="jarvis-header">
+                    <span class="jarvis-title"><i class="fa-solid fa-headset"></i> JARVIS // ASSISTANT v2.5</span>
+                    <button id="jarvis-close-btn" class="hud-icon-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="jarvis-scrollable-body" id="jarvis-messages-container">
+                    <div class="assistant-speech-bubble font-mono">
+                        <span class="jarvis-log-tag">[SYSTEM INITIALIZED]</span> Hello Commander. I am JARVIS, Sarayu's AI assistant. Select one of the tactical options below, type questions in the prompt, or type 'help' in Terminal.
+                    </div>
+                </div>
+                <div class="jarvis-action-chips" id="jarvis-chips-panel">
+                    <button class="chip-btn" data-action="intro">Introduce Sarayu</button>
+                    <button class="chip-btn" data-action="projects">Show AI Projects</button>
+                    <button class="chip-btn" data-action="resume">Download Resume</button>
+                    <button class="chip-btn" data-action="unlock">Unlock level</button>
+                </div>
+                <div class="jarvis-input-container" style="border-top: 1px solid rgba(0, 240, 255, 0.08); padding: 8px 12px; display: flex; gap: 8px; background: rgba(0,0,0,0.35);">
+                    <input type="text" id="jarvis-text-input" placeholder="Ask JARVIS..." style="flex: 1; background: transparent; border: none; outline: none; color: #fff; font-family: var(--font-mono); font-size: 11px; border-bottom: 1px solid rgba(0, 240, 255, 0.1);" autocomplete="off">
+                    <button id="jarvis-send-btn" class="hud-btn-rect" style="height: 22px; padding: 0 8px; font-size: 9px; border-radius: 3px;">SEND</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Bottom HUD Dashboard Bar -->
+        <footer class="desktop-footer">
+            <div class="footer-left">
+                <button class="hud-btn-rect" onclick="document.getElementById('win-terminal').classList.remove('minimised')">
+                    <i class="fa-solid fa-terminal"></i> SHELL
+                </button>
+                <button class="hud-btn-rect" id="trigger-konami-hint" title="Cheat code list">
+                    <i class="fa-solid fa-circle-info"></i> CHEATS
+                </button>
+            </div>
+            
+            <div class="footer-center">
+                <div class="social-hud-links">
+                    <a href="https://github.com/Sarayu76" target="_blank" class="hud-social-icon" title="GitHub Profile"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/sarayu-e-001558322" target="_blank" class="hud-social-icon" title="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:sarayu100406@gmail.com" class="hud-social-icon" title="Send Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="tel:+919342178511" class="hud-social-icon" title="Call Sarayu"><i class="fa-solid fa-phone"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <div class="latency-grid">
+                    <span>SECTOR: ACTIVE</span>
+                    <span>COORDS: 10.96N, 78.07E</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- 🏆 MISSION COMPLETE OVERLAY ANCHOR                   -->
+    <!-- ==================================================== -->
+    <div id="mission-complete-modal" class="hidden">
+        <div class="mc-glass-frame">
+            <div class="mc-scanlines"></div>
+            <h1 class="mc-title logo-glitch" data-text="MISSION COMPLETE">MISSION COMPLETE</h1>
+            <p class="mc-subtitle font-mono text-neon-green">INTELLIGENCE NODE VALIDATED // RECRUITMENT PARAMETERS RESOLVED</p>
+            <div class="mc-xp-award">+5,000 EXP GAIEND // SYS UPDATED</div>
+            <button class="hud-btn-rect text-neon-green" id="btn-close-complete" style="padding:10px 24px;">DISMISS LOG</button>
+        </div>
+    </div>
+
+    <!-- CDN Imported Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Core Scripts Loading -->
+    <script src="js/canvas-bg.js"></script>
+    <script src="js/assistant.js"></script>
+    <script src="js/skill-tree.js"></script>
+    <script src="js/simulation.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
